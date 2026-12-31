@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A New Year gift for you</title>
+  <meta name="claude:search"
+    content="A New Year 2027 digital gift. Tap the string to light a firework rocket, watch it fly and pop, then read a love letter. It looks like a night sky with fireworks, and works as a greeting card.">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #140b2e;
+      --ink: #fbeaf0;
+      --paper: #fffdfb;
+      --text: #3a1840;
+      --box: #a8325e;
+      --lid: #c2416f;
+      --gold: #e8b44c;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1d1038;
+        --ink: #fbeaf0;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #1d1038;
+      --ink: #fbeaf0;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    html {
+      height: 100%
+    }
+
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.05rem/1.7 Lora, Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      overflow-x: hidden
+    }
+
+    h1 {
+      font: 400 clamp(2rem, 8vw, 3.2rem)/1.15 Gloock, Georgia, serif;
+      max-width: 14ch
+    }
+
+    #gift {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      margin-top: 4rem;
+      color: inherit;
+      font: italic 1rem Lora, Georgia, serif;
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .rocket {
+      display: block;
+      position: relative;
+      width: 46px;
+      height: 110px;
+      background: repeating-linear-gradient(160deg, var(--lid) 0 16px, var(--paper) 16px 24px)
+    }
+
+    .rocket:before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: -8px;
+      border: 31px solid transparent;
+      border-top: 0;
+      border-bottom: 48px solid var(--gold)
+    }
+
+    .fuse {
+      display: block;
+      position: relative;
+      width: 4px;
+      height: 120px;
+      margin-bottom: 0;
+      background: repeating-linear-gradient(#d9b98a 0 7px, #8a6a45 7px 11px)
+    }
+
+    .track {
+      display: block;
+      height: 145px
+    }
+
+    .lit .fuse {
+      animation: burn 1.4s linear forwards
+    }
+
+    .lit .fuse:after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: -7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff6c2;
+      box-shadow: 0 0 18px 9px #ff9d2e;
+      animation: flicker .12s infinite alternate
+    }
+
+    @keyframes burn {
+      to {
+        height: 0
+      }
+    }
+
+    @keyframes flicker {
+      to {
+        transform: scale(.6)
+      }
+    }
+
+    #letter {
+      display: none;
+      max-width: 32rem;
+      background: var(--paper);
+      color: var(--text);
+      padding: 2.25rem 1.75rem;
+      text-align: left;
+      border-top: 10px solid var(--gold)
+    }
+
+    #letter p {
+      margin-bottom: 1rem
+    }
+
+    #letter h2 {
+      font: 400 2rem/1.2 Gloock, Georgia, serif;
+      margin-bottom: 1rem
+    }
+
+    .open #gift,
+    .open h1 {
+      display: none
+    }
+
+    .open #letter {
+      display: block;
+      animation: in .7s ease-out
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(.92)
+      }
+    }
+
+    .side {
+      display: none;
+      gap: 1.5rem;
+      justify-content: center
+    }
+
+    .open .side {
+      display: flex;
+      margin: 1rem 0
+    }
+
+    figure {
+      width: 140px;
+      padding: 8px 8px 30px;
+      background: var(--paper);
+      color: var(--text);
+      box-shadow: 0 8px 24px #0006;
+      rotate: -5deg;
+      animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) .3s both
+    }
+
+    figure:nth-child(2) {
+      rotate: 4deg;
+      animation-delay: .7s
+    }
+
+    .side~.side figure {
+      rotate: 6deg;
+      animation-delay: 1.1s
+    }
+
+    .side~.side figure:nth-child(2) {
+      rotate: -4deg;
+      animation-delay: 1.5s
+    }
+
+    figure div {
+      aspect-ratio: 4/5;
+      display: grid;
+      place-items: center;
+      background: #e9dbe4;
+      text-align: center;
+      overflow: hidden
+    }
+
+    figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        scale: 0
+      }
+    }
+
+    @media(min-width:850px) {
+      body.open {
+        flex-direction: row;
+        gap: 2rem
+      }
+
+      .open .side {
+        flex-direction: column;
+        gap: 2.5rem
+      }
+    }
+
+    i {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      pointer-events: none
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Light it up, my love</h1>
+  <button id="gift">
+    <span class="rocket"></span>
+    <span class="track"><span class="fuse"></span></span>
+    Tap the string
+  </button>
+  <div class="side">
+    <figure>
+      <div><img src="3.jpg" alt=""></div>
+    </figure>
+    <figure>
+      <div><img src="4.jpg" alt=""></div>
+    </figure>
+  </div>
+  <article id="letter" tabindex="-1">
+    <h2>Happy New Year Loveyyyy</h2>
+    <p>Gusto kolang sabihin na mahal na mahal kita at thankful ako na ikaw ang nakilala ko at nakasama ko sa taon na ito
+      at sa susunod pa na mga taon at thank you sa mga araw na nanjan ka pag kailangan kita, thank you sa pag mamahal mo at 
+      care and kindness sana hindi ka magbago. And i hope this year we achieve what we want and maging successful both
+      of us. And again lovey I LOVE YOU SO MUCH and HAPPY NEW YEAR!! </p>
+  </article>
+  <div class="side">
+    <figure>
+      <div><img src="1.jpg" alt=""></div>
+    </figure>
+    <figure>
+      <div><img src="2.jpeg" alt=""></div>
+    </figure>
+  </div>
+  <script>
+    var btn = document.getElementById('gift'), colors = ['#ffd166', '#ff5d8f', '#9b7bff', '#6ee7ff'];
+    function open() {
+      document.body.classList.add('open');
+      document.getElementById('letter').focus({ preventScroll: true });
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('figure').forEach(function (f, n) {
+        setTimeout(function () { var b = f.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2) }, 300 + n * 400);
+      });
+    }
+    function burst(x, y) {
+      for (var n = 0; n < 60; n++) {
+        var p = document.createElement('i'), a = n / 60 * 6.283, r = 60 + Math.random() * 130, c = colors[Math.floor(Math.random() * 4)];
+        p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + c + ';box-shadow:0 0 8px 2px ' + c;
+        document.body.appendChild(p);
+        p.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * r + 'px,' + Math.sin(a) * r + 'px)', opacity: 1, offset: .6 }, { transform: 'translate(' + Math.cos(a) * r + 'px,' + (Math.sin(a) * r + 80) + 'px)', opacity: 0 }], { duration: 1500, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { this.effect.target.remove() };
+      }
+    }
+    btn.onclick = function () {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return open();
+      btn.disabled = true;
+      btn.classList.add('lit');
+      setTimeout(function () {
+        var k = btn.querySelector('.rocket'), b = k.getBoundingClientRect(), x = b.left + b.width / 2, y = innerHeight * .25;
+        k.animate([{ transform: 'none' }, { transform: 'translateY(' + (y - b.top) + 'px)' }], { duration: 1200, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
+          btn.style.visibility = 'hidden';
+          burst(x, y);
+          setTimeout(function () { burst(x - 90, y + 70) }, 350);
+          setTimeout(function () { burst(x + 90, y + 40) }, 650);
+          setTimeout(open, 1500);
+        };
+      }, 1400);
+    };
+  </script>
+</body>
+
+</html>
